@@ -15,7 +15,7 @@ export default function Home() {
 
   const fetchHomepage = useCallback(async () => {
     try {
-      const res = await api.get("/pages/slug/homepage");
+      const res = await api.get("/pages/slug/homepage_404");
       setPage(res.data.page);
     } catch (error) {
       console.error(error);
