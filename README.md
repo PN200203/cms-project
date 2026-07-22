@@ -1,137 +1,196 @@
-# RenewCred CMS
+# Content Management System (CMS)
 
-## Project Overview
-
-RenewCred CMS is a production-ready Content Management System (CMS) built using **Next.js**, **Express.js**, and **MongoDB**. It enables authenticated administrators to manage website content dynamically through an admin dashboard.
-
-The public-facing website retrieves all content through backend APIs instead of using hardcoded data, making the website fully manageable from the CMS.
+A production-ready Content Management System (CMS) built using **Next.js**, **Node.js**, **Express.js**, and **MongoDB Atlas**. The application allows authenticated administrators to manage website pages dynamically through an admin dashboard while displaying the content on a public website.
 
 ---
 
-## Features
+# 🚀 Live Demo
 
-### Authentication
+### 🌐 Frontend (Vercel)
+
+https://cms-project-nine-theta.vercel.app
+
+### 🔐 Admin Login
+
+https://cms-project-nine-theta.vercel.app/login
+
+### 📊 Admin Dashboard
+
+https://cms-project-nine-theta.vercel.app/dashboard
+
+### ⚙️ Backend API (Render)
+
+https://cms-backend-9q9q.onrender.com
+
+### 📂 GitHub Repository
+
+https://github.com/PN200203/cms-project
+
+---
+
+# 🔑 Admin Credentials
+
+Use the following credentials to access the CMS Dashboard.
+
+**Email**
+
+```
+admin@gmail.com
+```
+
+**Password**
+
+```
+123456
+```
+
+---
+
+# ✨ Features
+
+## Authentication
+
+- Admin Registration
 - Admin Login
-- Admin Logout
-- JWT-based Authentication
-- Protected Admin Routes
+- JWT Authentication
+- Protected Routes
+- Logout
 
-### Dashboard
+## Dashboard
+
 - Dashboard Statistics
 - Total Pages
 - Published Pages
 - Draft Pages
 
-### Content Management
+## Page Management
+
 - Create Pages
 - Edit Pages
 - Delete Pages
-- Publish/Draft Status
-- Dynamic Slug-based Routing
-
-### Rich Content Support
-- Headings
-- Paragraphs
-- Lists
-- Tables
-- Multiple Content Blocks
-
-### Public Website
-- Dynamic Homepage
-- Dynamic Navigation Menu
-- Slug-based Dynamic Pages
-- 404 Page Handling
-- Empty Content Handling
-
-### Additional Features
+- Publish / Draft Status
+- Dynamic Slug Routing
 - Search Pages
-- Sort Pages (A-Z / Z-A)
-- Responsive Admin Panel
-- Production Build Ready
+- Sort Pages
+
+## Public Website
+
+- Dynamic Homepage
+- Dynamic About Page
+- Dynamic Slug Pages
+- Responsive Navigation
+- Hero Section
+- Footer
+
+## Deployment
+
+- Frontend deployed on Vercel
+- Backend deployed on Render
+- MongoDB Atlas Cloud Database
 
 ---
 
-# Technology Stack
+# 🛠 Tech Stack
 
 ## Frontend
-- Next.js (App Router)
-- React
+
+- Next.js 16
+- React 19
 - Axios
 - Redux Toolkit
+- React Hook Form
+- EditorJS
 
 ## Backend
+
 - Node.js
 - Express.js
-
-## Database
 - MongoDB
 - Mongoose
+- JWT
+- bcryptjs
+- dotenv
+- cors
 
-## Authentication
-- JSON Web Token (JWT)
+## Database
+
+- MongoDB Atlas
+
+## Deployment
+
+- Vercel
+- Render
 
 ---
 
-# Project Structure
+# 📁 Project Structure
 
 ```
-cms-project/
+cms-project
 │
-├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env
-│   ├── .env.example
+├── backend
+│   ├── controllers
+│   ├── middleware
+│   ├── models
+│   ├── routes
+│   ├── server.js
 │   ├── package.json
-│   └── server.js
+│   └── .env.example
 │
-├── frontend/
-│   ├── src/
-│   │   ├── app/
-│   │   ├── components/
-│   │   ├── services/
-│   │   └── store/
-│   ├── .env.example
+├── frontend
+│   ├── src
+│   │   ├── app
+│   │   ├── components
+│   │   ├── redux
+│   │   └── services
+│   ├── public
 │   └── package.json
 │
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-# Installation
+# ⚙️ Installation
 
-## Clone Repository
+## Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/PN200203/cms-project.git
 
 cd cms-project
 ```
 
 ---
 
-## Backend Setup
+# Backend Setup
 
 ```bash
 cd backend
 
 npm install
+```
 
+Create a `.env` file.
+
+```env
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
+```
+
+Run the backend server:
+
+```bash
 npm run dev
-```
-
-Backend runs on:
-
-```
-http://localhost:5000
 ```
 
 ---
 
-## Frontend Setup
+# Frontend Setup
 
 ```bash
 cd frontend
@@ -141,7 +200,7 @@ npm install
 npm run dev
 ```
 
-Frontend runs on:
+Application runs at:
 
 ```
 http://localhost:3000
@@ -149,42 +208,28 @@ http://localhost:3000
 
 ---
 
-# Production Build
-
-Frontend
-
-```bash
-npm run build
-
-npm start
-```
-
-Backend
-
-```bash
-npm start
-```
-
----
-
 # Environment Variables
 
-## Backend (.env)
+## Backend
 
 ```env
 PORT=5000
-
-MONGO_URI=mongodb://127.0.0.1:27017/cms_db
-
-JWT_SECRET=your_jwt_secret
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
 ```
 
----
+## Frontend
 
-## Frontend (.env.example)
+The current deployment uses the backend URL configured in:
 
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+src/services/api.js
+```
+
+Backend API:
+
+```
+https://cms-backend-9q9q.onrender.com/api
 ```
 
 ---
@@ -193,120 +238,191 @@ NEXT_PUBLIC_API_URL=http://localhost:5000/api
 
 ## Authentication
 
-| Method | Endpoint |
-|---------|----------|
-| POST | /api/auth/login |
+### Register
+
+```
+POST /api/auth/register
+```
+
+### Login
+
+```
+POST /api/auth/login
+```
+
+### Logout
+
+```
+POST /api/auth/logout
+```
 
 ---
 
 ## Pages
 
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | /api/pages | Get all pages |
-| GET | /api/pages/:id | Get page by ID |
-| GET | /api/pages/slug/:slug | Get page by slug |
-| POST | /api/pages | Create page |
-| PUT | /api/pages/:id | Update page |
-| DELETE | /api/pages/:id | Delete page |
-| GET | /api/pages/stats | Dashboard statistics |
-
----
-
-# Admin Features
-
-- Dashboard
-- Create Page
-- Edit Page
-- Delete Page
-- Publish/Draft Status
-- Search Pages
-- Sort Pages
-- Dashboard Statistics
-
----
-
-# Public Website Features
-
-- Dynamic Homepage
-- Dynamic Navigation
-- Dynamic Slug Pages
-- Rich Content Rendering
-- 404 Page
-- Empty State Handling
-
----
-
-# Authentication Flow
+### Get All Pages
 
 ```
-Admin Login
-      │
-      ▼
-JWT Token Generated
-      │
-      ▼
-Stored in Local Storage
-      │
-      ▼
-Protected API Requests
-      │
-      ▼
-Authenticated Admin Dashboard
+GET /api/pages
+```
+
+### Get Page by Slug
+
+```
+GET /api/pages/slug/:slug
+```
+
+### Get Single Page
+
+```
+GET /api/pages/:id
+```
+
+### Create Page
+
+```
+POST /api/pages
+```
+
+### Update Page
+
+```
+PUT /api/pages/:id
+```
+
+### Delete Page
+
+```
+DELETE /api/pages/:id
+```
+
+### Dashboard Statistics
+
+```
+GET /api/pages/stats
 ```
 
 ---
 
-# Architecture Overview
+# Authentication
+
+- JWT token generated after successful login.
+- Token stored in browser Local Storage.
+- Protected API requests automatically include:
 
 ```
-             Next.js Frontend
-                     │
-                 Axios API
-                     │
-               Express Backend
-                     │
-                 Mongoose ODM
-                     │
-                  MongoDB
+Authorization: Bearer <token>
 ```
 
 ---
 
-# Assumptions
+# Database Collections
 
-- MongoDB is running locally.
-- Backend runs on port 5000.
-- Frontend runs on port 3000.
-- Administrator account already exists.
-- JWT is stored in Local Storage.
+## Admin
 
----
-
-# Sample Credentials
-
-```
-Email:
-admin@gmail.com
-
-Password:
-123456
-```
-
-> Replace these with the actual credentials used in your project.
+| Field | Type |
+|--------|------|
+| name | String |
+| email | String |
+| password | Hashed String |
 
 ---
 
-# Screenshots
+## Pages
 
-You can include screenshots of:
+| Field | Type |
+|--------|------|
+| title | String |
+| slug | String |
+| content | Object |
+| status | Draft / Published |
+| createdAt | Date |
+| updatedAt | Date |
 
-- Login Page
-- Dashboard
-- Pages List
-- Create Page
-- Edit Page
-- Public Website
+---
+
+# Dynamic Routing
+
+Pages are rendered dynamically using their slug.
+
+Examples:
+
+```
+https://cms-project-nine-theta.vercel.app/homepage_404
+
+https://cms-project-nine-theta.vercel.app/about
+
+https://cms-project-nine-theta.vercel.app/contact
+```
+
+Any page created with **Published** status is automatically available using:
+
+```
+/<slug>
+```
+
+---
+
+# Deployment
+
+## Frontend
+
+Hosted on **Vercel**
+
+```
+https://cms-project-nine-theta.vercel.app
+```
+
+---
+
+## Admin Login
+
+```
+https://cms-project-nine-theta.vercel.app/login
+```
+
+---
+
+## Dashboard
+
+```
+https://cms-project-nine-theta.vercel.app/dashboard
+```
+
+---
+
+## Backend
+
+Hosted on **Render**
+
+```
+https://cms-backend-9q9q.onrender.com
+```
+
+---
+
+## Database
+
+Hosted on **MongoDB Atlas**
+
+---
+
+# Testing Checklist
+
+- ✅ Admin Registration
+- ✅ Admin Login
+- ✅ JWT Authentication
+- ✅ Protected Dashboard
+- ✅ Dashboard Statistics
+- ✅ Create Page
+- ✅ Edit Page
+- ✅ Delete Page
+- ✅ Dynamic Homepage
+- ✅ Dynamic Slug Pages
+- ✅ Responsive Navigation
+- ✅ MongoDB Atlas Integration
+- ✅ Render Deployment
+- ✅ Vercel Deployment
 
 ---
 
@@ -314,44 +430,11 @@ You can include screenshots of:
 
 - Image Upload Support
 - Media Library
-- Rich Text Editor
-- Nested Lists
-- Mathematical Equation Support
-- SEO Metadata Management
+- SEO Metadata
+- User Roles & Permissions
+- Page Preview
 - Version History
-- Role-Based Access Control
-- User Management
-- Content Scheduling
-
----
-
-# Technology Decisions
-
-### Next.js
-
-Chosen for server-side rendering, routing, and production-ready frontend architecture.
-
-### Express.js
-
-Provides a lightweight and scalable REST API.
-
-### MongoDB
-
-Offers flexible document-based storage suitable for dynamic page content.
-
-### JWT Authentication
-
-Secures admin routes without maintaining server-side sessions.
-
----
-
-# Deliverables
-
-- Source Code
-- GitHub Repository
-- README
-- Environment Variable Templates
-- Sample Credentials
+- Drag & Drop Page Builder
 
 ---
 
@@ -359,4 +442,7 @@ Secures admin routes without maintaining server-side sessions.
 
 **Neelamsetti Praveen**
 
-CMS Project built using **Next.js**, **Express.js**, and **MongoDB**.
+GitHub: https://github.com/PN200203
+
+---
+
